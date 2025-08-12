@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>可可音乐 - 首页</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  
+  <!-- 配置Tailwind自定义颜色和字体 -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#f8f3d4', // 淡黄色
+            secondary: '#e3f2fd', // 淡蓝色
+            accent: '#4a90e2', // 蓝色强调色
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      }
+    }
+  </script>
+  
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .content-auto {
+        content-visibility: auto;
+      }
+      .text-shadow {
+        text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      }
+      .card-hover {
+        transition: all 0.3s ease;
+      }
+      .card-hover:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+      }
+      .hero-gradient {
+        background: linear-gradient(135deg, rgba(227, 242, 253, 0.8), rgba(248, 243, 212, 0.8)), url('hero-bg.jpg');
+        background-size: cover;
+        background-position: center;
+      }
+    }
+  </style>
+</head>
+<body class="bg-primary min-h-screen">
+  <!-- 顶部导航 -->
+  <header class="bg-white shadow-md sticky top-0 z-50">
+    <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+      <div class="flex items-center space-x-2">
+        <i class="fa fa-music text-accent text-2xl"></i>
+        <h1 class="text-xl font-bold text-gray-800">可可音乐</h1>
+      </div>
+      <nav>
+        <ul class="flex space-x-6">
+          <li><a href="first.html" class="text-gray-600 hover:text-accent transition-colors"><i class="fa fa-home mr-1"></i>首页</a></li>
+          <li><a href="index.html" class="text-accent font-medium border-b-2 border-accent"><i class="fa fa-list mr-1"></i>歌单分类</a></li>
+          <li><a href="#" class="text-gray-600 hover:text-accent transition-colors"><i class="fa fa-search mr-1"></i>搜索</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 英雄区域 -->
+  <section class="hero-gradient py-32 md:py-48">
+    <div class="container mx-auto px-4 text-center">
+      <h1 class="text-[clamp(2.5rem,5vw,4rem)] font-bold text-gray-800 leading-tight text-shadow mb-6">
+        欢迎来到可可音乐
+      </h1>
+      <h2 class="text-[clamp(1.5rem,3vw,2rem)] font-semibold text-gray-600 mb-10">
+        探索无尽音乐世界，邂逅专属你的旋律
+      </h2>
+      <a href="index.html" class="px-8 py-3 bg-accent text-white rounded-full font-medium shadow-lg hover:shadow-xl hover:bg-accent/90">
+        开始探索 <i class="fa fa-play ml-2"></i>
+      </a>
+    </div>
+  </section>
+
+  <!-- 热门推荐区域 -->
+  <section class="py-16">
+    <div class="container mx-auto px-4">
+      <div class="text-center mb-10">
+        <h2 class="text-[clamp(1.8rem,3vw,2.5rem)] font-bold text-gray-800 mb-4 text-shadow">热门歌单推荐</h2>
+        <p class="text-gray-600 max-w-2xl mx-auto">为你推荐当下最热门的音乐歌单，让音乐陪伴每一刻</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- 推荐1 -->
+        <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover">
+          <div class="relative h-48">
+            <img src="recommend1.jpg" alt="抖音热歌榜" class="w-full h-full object-cover">
+            <div class="absolute top-4 right-4 bg-accent/90 text-white px-3 py-1 rounded-full text-sm">
+              <i class="fa fa-fire mr-1"></i> 热门
+            </div>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-semibold text-gray-800 mb-2">抖音热歌榜</h3>
+            <p class="text-gray-600 mb-4">收录抖音超火歌曲，让你紧跟潮流旋律</p>
+            <a href="https://music.163.com/#/playlist?id=13017611642" target="_blank" class="text-accent hover:text-accent/80 transition-colors">
+              查看详情 <i class="fa fa-angle-right ml-1"></i>
+            </a>
+          </div>
+        </div>
+        <!-- 推荐2 -->
+        <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover">
+          <div class="relative h-48">
+            <img src="recommend2.jpg" alt="摇滚经典" class="w-full h-full object-cover">
+            <div class="absolute top-4 right-4 bg-dark/90 text-white px-3 py-1 rounded-full text-sm">
+              <i class="fa fa-star mr-1"></i> 精选
+            </div>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-semibold text-gray-800 mb-2">摇滚经典</h3>
+            <p class="text-gray-600 mb-4">汇聚摇滚史上的传奇之作，释放激情</p>
+            <a href="https://music.163.com/#/playlist?id=12948667640" target="_blank" class="text-accent hover:text-accent/80 transition-colors">
+              查看详情 <i class="fa fa-angle-right ml-1"></i>
+            </a>
+          </div>
+        </div>
+        <!-- 推荐3 -->
+        <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover">
+          <div class="relative h-48">
+            <img src="recommend3.jpg" alt="古风雅韵" class="w-full h-full object-cover">
+            <div class="absolute top-4 right-4 bg-purple-500/90 text-white px-3 py-1 rounded-full text-sm">
+              <i class="fa fa-heart mr-1"></i> 热门
+            </div>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-semibold text-gray-800 mb-2">古风雅韵</h3>
+            <p class="text-gray-600 mb-4">感受古风音乐的诗意与浪漫，领略传统文化魅力</p>
+            <a href="https://music.163.com/#/playlist?id=2829961453" target="_blank" class="text-accent hover:text-accent/80 transition-colors">
+              查看详情 <i class="fa fa-angle-right ml-1"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 页脚 -->
+  <footer class="bg-gray-800 text-white py-10 mt-16">
+    <div class="container mx-auto px-4">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div>
+          <h3 class="text-lg font-semibold mb-4">可可音乐</h3>
+          <p class="text-gray-400">发现美好音乐，享受品质生活</p>
+          <div class="flex space-x-4 mt-4">
+            <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="fa fa-weibo"></i></a>
+            <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="fa fa-wechat"></i></a>
+            <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="fa fa-instagram"></i></a>
+          </div>
+        </div>
+        <div>
+          <h3 class="text-lg font-semibold mb-4">快速链接</h3>
+          <ul class="space-y-2">
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">首页</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">歌单</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">歌手</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">排行榜</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-lg font-semibold mb-4">联系我们</h3>
+          <ul class="space-y-2">
+            <li class="flex items-center text-gray-400">
+              <i class="fa fa-envelope-o mr-2"></i>
+              <span>1404275650@qq.com</span>
+            </li>
+            <li class="flex items-center text-gray-400">
+              <i class="fa fa-phone mr-2"></i>
+              <span>19916399806</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400 text-sm">
+        <p>© 2024 可可音乐. 保留所有权利.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
